@@ -3,15 +3,20 @@ import type { LogEntry } from './LogEntry.js';
 import { LogLevel } from './LogLevel.js';
 
 /**
- * A log writer that writes log entries to the console.
+ * A log writer that writes log entries to the console as JSON for Google Cloud Logging.
  * You can extend this class to implement custom log writers that write to files,
  * databases, or other destinations.
  *
  * **Logger for Development:**
  * {@includeCode ../examples/dev.ts}
  *
- * **Google Cloud Logger:**
- * {@includeCode ../examples/gcp.ts}
+ * **Logger for Node:**
+ * {@includeCode ../examples/node.ts}
+ *
+ * **Logger for the Browser:**
+ *
+ * In Next.js 15.3 or later, put it in `instrumentation-client.ts`.
+ * {@includeCode ../examples/browser.ts}
  */
 export class LogWriter implements ILogWriter {
   private readonly _maxDepth: number;
@@ -63,15 +68,20 @@ export class LogWriter implements ILogWriter {
    * This method is called by the {@link serialize} method.
    * It can be overridden in derived classes to customize the transformation.
    * The default implementation returns a plain object with the log entry properties.
+   * Labels and the context go to `logging.googleapis.com/labels`, so Cloud Logging can filter on them,
+   * e.g. on `labels.type` or `labels.context`. A `context` label overrides the context.
+   * The stack of an error logged as `{ error }` goes to `stack_trace`, for Error Reporting.
    */
   protected transform(entry: LogEntry): Record<string, unknown> {
+    const { severity, timestamp, message, context, labels, payload } = entry;
+    const error = payload?.error;
     return {
-      severity: LogLevel[entry.severity].toUpperCase(),
-      timestamp: entry.timestamp,
-      context: entry.context,
-      message: entry.message,
-      payload: this.collect(entry.payload, 0, []),
-      labels: entry.labels,
+      severity: LogLevel[severity].toUpperCase(),
+      timestamp,
+      message,
+      payload: this.collect(payload, 0, []),
+      stack_trace: error instanceof Error ? error.stack : undefined,
+      'logging.googleapis.com/labels': context === undefined ? labels : { context, ...labels },
     } as const;
   }
 

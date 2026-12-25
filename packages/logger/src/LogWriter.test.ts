@@ -4,6 +4,7 @@ import { LogTimestamp } from './LogTimestamp.js';
 import { LogWriter } from './LogWriter.js';
 
 const writer = new LogWriter(3);
+const error = new Error('boom');
 
 interface Test {
   actual: unknown;
@@ -116,6 +117,55 @@ describe(LogWriter.name, () => {
       expect(consoleError).toHaveBeenCalledWith(
         '{"severity":"ERROR","timestamp":{"seconds":0,"nanos":2},"message":"Hello, world!"}',
       );
+    });
+
+    it('writes labels to the field Cloud Logging reads them from', () => {
+      const consoleLog = vi.spyOn(console, 'log').mockImplementation(() => {});
+      writer.write({
+        severity: LogLevel.INFO,
+        message: 'Order placed',
+        timestamp: new LogTimestamp(),
+        labels: { type: 'order.placed' },
+      });
+      const [line] = consoleLog.mock.lastCall ?? [];
+      const log = JSON.parse(line as string) as Record<string, unknown>;
+      expect(log).toHaveProperty(['logging.googleapis.com/labels'], { type: 'order.placed' });
+      expect(log).not.toHaveProperty('labels');
+    });
+
+    it.each([
+      { name: 'the context alone', labels: undefined, expected: { context: 'checkout' } },
+      {
+        name: 'the context with other labels',
+        labels: { type: 'order.placed' },
+        expected: { context: 'checkout', type: 'order.placed' },
+      },
+      { name: 'a context label over the context', labels: { context: 'custom' }, expected: { context: 'custom' } },
+    ] as const)('writes $name to labels', ({ labels, expected }) => {
+      const consoleLog = vi.spyOn(console, 'log').mockImplementation(() => {});
+      writer.write({
+        severity: LogLevel.INFO,
+        message: 'Order placed',
+        timestamp: new LogTimestamp(),
+        context: 'checkout',
+        labels,
+      });
+      const [line] = consoleLog.mock.lastCall ?? [];
+      const log = JSON.parse(line as string) as Record<string, unknown>;
+      expect(log).not.toHaveProperty('context');
+      expect(log['logging.googleapis.com/labels']).toEqual(expected);
+    });
+
+    it.each([
+      { name: 'an error in the payload', payload: { status: 500, error }, stackTrace: error.stack },
+      { name: 'an error that is not an Error', payload: { error: 'boom' }, stackTrace: undefined },
+      { name: 'a payload without an error', payload: { status: 200 }, stackTrace: undefined },
+    ])('writes the stack trace of $name', ({ payload, stackTrace }) => {
+      const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {});
+      writer.write({ severity: LogLevel.ERROR, message: 'Payment failed', timestamp: new LogTimestamp(), payload });
+      const [line] = consoleError.mock.lastCall ?? [];
+      const log = JSON.parse(line as string) as Record<string, unknown>;
+      expect(log.stack_trace).toBe(stackTrace);
     });
   });
 

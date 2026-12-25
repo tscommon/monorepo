@@ -14,15 +14,15 @@ function includeCode() {
           fs.writeFileSync(
             path.join(outDir, file.fileName),
             file.source.replaceAll(/^(\s+\*\s)\{\@includeCode ([^\}]+)\}$/gm, (_, pad, filePath) => {
+              const code = fs.readFileSync(path.resolve(outDir, filePath), 'utf-8');
+              if (code.includes('*/')) {
+                throw new Error(
+                  `${filePath} contains "*/", which ends the doc comment that includes it. Use // comments.`,
+                );
+              }
               const lines = [];
               lines.push('```ts');
-              lines.push(
-                ...fs
-                  .readFileSync(path.resolve(outDir, filePath), 'utf-8')
-                  .trim()
-                  .replace('../src/index.js', `@tscommon/${moduleName}`)
-                  .split('\n'),
-              );
+              lines.push(...code.trim().replace('../src/index.js', `@tscommon/${moduleName}`).split('\n'));
               lines.push('```');
               return lines.map((line) => pad + line).join('\n');
             }),

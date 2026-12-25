@@ -46,13 +46,15 @@ export class Logger implements ILogger {
    * ```typescript
    * Logger.default('The server is running');
    * Logger.default('The server is running', { port: 3000 });
+   * Logger.default('The server is running', { port: 3000 }, { requestId: '12345' });
    * ```
    *
    * @param message The log message.
    * @param payload A map of key-value pairs that provides additional data to be logged.
+   * @param labels Labels for this entry only. They override the logger's labels with the same key.
    */
-  public static default(message: string, payload?: LogPayload): void {
-    this.instance.default(message, payload);
+  public static default(message: string, payload?: LogPayload, labels?: LogLabels): void {
+    this.instance.default(message, payload, labels);
   }
 
   /**
@@ -63,13 +65,15 @@ export class Logger implements ILogger {
    * ```typescript
    * Logger.debug('The server is running');
    * Logger.debug('The server is running', { port: 3000 });
+   * Logger.debug('The server is running', { port: 3000 }, { requestId: '12345' });
    * ```
    *
    * @param message The log message.
    * @param payload A map of key-value pairs that provides additional data to be logged.
+   * @param labels Labels for this entry only. They override the logger's labels with the same key.
    */
-  public static debug(message: string, payload?: LogPayload): void {
-    this.instance.debug(message, payload);
+  public static debug(message: string, payload?: LogPayload, labels?: LogLabels): void {
+    this.instance.debug(message, payload, labels);
   }
 
   /**
@@ -80,13 +84,15 @@ export class Logger implements ILogger {
    * ```typescript
    * Logger.info('The server is running');
    * Logger.info('The server is running', { port: 3000 });
+   * Logger.info('The server is running', { port: 3000 }, { requestId: '12345' });
    * ```
    *
    * @param message The log message.
    * @param payload A map of key-value pairs that provides additional data to be logged.
+   * @param labels Labels for this entry only. They override the logger's labels with the same key.
    */
-  public static info(message: string, payload?: LogPayload): void {
-    this.instance.info(message, payload);
+  public static info(message: string, payload?: LogPayload, labels?: LogLabels): void {
+    this.instance.info(message, payload, labels);
   }
 
   /**
@@ -97,13 +103,15 @@ export class Logger implements ILogger {
    * ```typescript
    * Logger.notice('The server is running');
    * Logger.notice('The server is running', { port: 3000 });
+   * Logger.notice('The server is running', { port: 3000 }, { requestId: '12345' });
    * ```
    *
    * @param message The log message.
    * @param payload A map of key-value pairs that provides additional data to be logged.
+   * @param labels Labels for this entry only. They override the logger's labels with the same key.
    */
-  public static notice(message: string, payload?: LogPayload): void {
-    this.instance.notice(message, payload);
+  public static notice(message: string, payload?: LogPayload, labels?: LogLabels): void {
+    this.instance.notice(message, payload, labels);
   }
 
   /**
@@ -113,13 +121,15 @@ export class Logger implements ILogger {
    *
    * ```typescript
    * Logger.warning('Unauthorized access', { status: 401 });
+   * Logger.warning('Unauthorized access', { status: 401 }, { requestId: '12345' });
    * ```
    *
    * @param message The log message.
    * @param payload A map of key-value pairs that provides additional data to be logged.
+   * @param labels Labels for this entry only. They override the logger's labels with the same key.
    */
-  public static warning(message: string, payload?: LogPayload): void {
-    this.instance.warning(message, payload);
+  public static warning(message: string, payload?: LogPayload, labels?: LogLabels): void {
+    this.instance.warning(message, payload, labels);
   }
 
   /**
@@ -129,13 +139,15 @@ export class Logger implements ILogger {
    *
    * ```typescript
    * Logger.error('An error occurred', { status: 500, error: new Error('Something went wrong') });
+   * Logger.error('An error occurred', { status: 500, error: new Error('Something went wrong') }, { requestId: '12345' });
    * ```
    *
    * @param message The log message.
    * @param payload A map of key-value pairs that provides additional data to be logged.
+   * @param labels Labels for this entry only. They override the logger's labels with the same key.
    */
-  public static error(message: string, payload?: LogPayload): void {
-    this.instance.error(message, payload);
+  public static error(message: string, payload?: LogPayload, labels?: LogLabels): void {
+    this.instance.error(message, payload, labels);
   }
 
   /**
@@ -145,13 +157,15 @@ export class Logger implements ILogger {
    *
    * ```typescript
    * Logger.critical('An error occurred', { status: 500, error: new Error('Something went wrong') });
+   * Logger.critical('An error occurred', { status: 500, error: new Error('Something went wrong') }, { requestId: '12345' });
    * ```
    *
    * @param message The log message.
    * @param payload A map of key-value pairs that provides additional data to be logged.
+   * @param labels Labels for this entry only. They override the logger's labels with the same key.
    */
-  public static critical(message: string, payload?: LogPayload): void {
-    this.instance.critical(message, payload);
+  public static critical(message: string, payload?: LogPayload, labels?: LogLabels): void {
+    this.instance.critical(message, payload, labels);
   }
 
   /**
@@ -161,13 +175,15 @@ export class Logger implements ILogger {
    *
    * ```typescript
    * Logger.alert('An error occurred', { status: 500, error: new Error('Something went wrong') });
+   * Logger.alert('An error occurred', { status: 500, error: new Error('Something went wrong') }, { requestId: '12345' });
    * ```
    *
    * @param message The log message.
    * @param payload A map of key-value pairs that provides additional data to be logged.
+   * @param labels Labels for this entry only. They override the logger's labels with the same key.
    */
-  public static alert(message: string, payload?: LogPayload): void {
-    this.instance.alert(message, payload);
+  public static alert(message: string, payload?: LogPayload, labels?: LogLabels): void {
+    this.instance.alert(message, payload, labels);
   }
 
   /**
@@ -177,13 +193,15 @@ export class Logger implements ILogger {
    *
    * ```typescript
    * Logger.emergency('An error occurred', { status: 500, error: new Error('Something went wrong') });
+   * Logger.emergency('An error occurred', { status: 500, error: new Error('Something went wrong') }, { requestId: '12345' });
    * ```
    *
    * @param message The log message.
    * @param payload A map of key-value pairs that provides additional data to be logged.
+   * @param labels Labels for this entry only. They override the logger's labels with the same key.
    */
-  public static emergency(message: string, payload?: LogPayload): void {
-    this.instance.emergency(message, payload);
+  public static emergency(message: string, payload?: LogPayload, labels?: LogLabels): void {
+    this.instance.emergency(message, payload, labels);
   }
 
   /**
@@ -209,52 +227,52 @@ export class Logger implements ILogger {
   /**
    * Writes a log entry.
    */
-  private write(severity: LogLevel, message: string, payload?: LogPayload): void {
+  private write(severity: LogLevel, message: string, payload?: LogPayload, labels?: LogLabels): void {
     if (severity >= (this.logLevel ?? Logger.logLevel)) {
       Logger.writer.write({
         timestamp: new LogTimestamp(),
         severity,
         message,
         context: this.context ?? Logger.context,
-        labels: (this.labels ?? Logger.labels) ? { ...Logger.labels, ...this.labels } : undefined,
+        labels: (labels ?? this.labels ?? Logger.labels) ? { ...Logger.labels, ...this.labels, ...labels } : undefined,
         payload,
       });
     }
   }
 
-  public default(message: string, payload?: LogPayload): void {
-    this.write(LogLevel.DEFAULT, message, payload);
+  public default(message: string, payload?: LogPayload, labels?: LogLabels): void {
+    this.write(LogLevel.DEFAULT, message, payload, labels);
   }
 
-  public debug(message: string, payload?: LogPayload): void {
-    this.write(LogLevel.DEBUG, message, payload);
+  public debug(message: string, payload?: LogPayload, labels?: LogLabels): void {
+    this.write(LogLevel.DEBUG, message, payload, labels);
   }
 
-  public info(message: string, payload?: LogPayload): void {
-    this.write(LogLevel.INFO, message, payload);
+  public info(message: string, payload?: LogPayload, labels?: LogLabels): void {
+    this.write(LogLevel.INFO, message, payload, labels);
   }
 
-  public notice(message: string, payload?: LogPayload): void {
-    this.write(LogLevel.NOTICE, message, payload);
+  public notice(message: string, payload?: LogPayload, labels?: LogLabels): void {
+    this.write(LogLevel.NOTICE, message, payload, labels);
   }
 
-  public warning(message: string, payload?: LogPayload): void {
-    this.write(LogLevel.WARNING, message, payload);
+  public warning(message: string, payload?: LogPayload, labels?: LogLabels): void {
+    this.write(LogLevel.WARNING, message, payload, labels);
   }
 
-  public error(message: string, payload?: LogPayload): void {
-    this.write(LogLevel.ERROR, message, payload);
+  public error(message: string, payload?: LogPayload, labels?: LogLabels): void {
+    this.write(LogLevel.ERROR, message, payload, labels);
   }
 
-  public critical(message: string, payload?: LogPayload): void {
-    this.write(LogLevel.CRITICAL, message, payload);
+  public critical(message: string, payload?: LogPayload, labels?: LogLabels): void {
+    this.write(LogLevel.CRITICAL, message, payload, labels);
   }
 
-  public alert(message: string, payload?: LogPayload): void {
-    this.write(LogLevel.ALERT, message, payload);
+  public alert(message: string, payload?: LogPayload, labels?: LogLabels): void {
+    this.write(LogLevel.ALERT, message, payload, labels);
   }
 
-  public emergency(message: string, payload?: LogPayload): void {
-    this.write(LogLevel.EMERGENCY, message, payload);
+  public emergency(message: string, payload?: LogPayload, labels?: LogLabels): void {
+    this.write(LogLevel.EMERGENCY, message, payload, labels);
   }
 }

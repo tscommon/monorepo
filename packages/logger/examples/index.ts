@@ -7,5 +7,6 @@ const logger = new Logger('MyApp', {
 Logger.logLevel = LogLevel.DEBUG;
 
 logger.info('Hello, world!');
+logger.info('Order placed', { total: 42 }, { orderId: '123' });
 logger.error('Something went wrong', { error: new Error('An error occurred') });
 logger.debug('This message will be logged');
