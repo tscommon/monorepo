@@ -18,19 +18,35 @@
 ### Browser recipe
 
 - Add `examples/browser.ts`, which sets `Logger.writer` to an `ILogWriter` that passes the message and the raw `LogEntry` to the console, with a `%s` format so a `%` in a message prints as is: `console.error` from `ERROR` up, otherwise `console.log`.
-- Include it in the `LogWriter` docs beside the development and Google Cloud examples, and name `instrumentation-client.ts` as the place for it in Next.js.
+- Include it in the `LogWriter` docs beside the development example, and name `instrumentation-client.ts` as the place for it in Next.js.
 - No library code changes for this part. `LogWriter` keeps writing JSON everywhere by default.
 
 ### Development recipe
 
 - `DevLogWriter` stays a recipe in `examples/dev.ts`, already included in the `LogWriter` docs; the package doesn't export it.
-- Add a "Recipes" section to the package README that links the development, browser and Google Cloud examples and says when to use each. The development recipe is for Node only, as it uses `node:util`.
+- Add a "Recipes" section to the package README that links the development and browser examples and says when to use each. The development recipe is for Node only, as it uses `node:util`.
+
+### Node recipe
+
+- Add `examples/node.ts`: `NodeLogWriter` queues entries and writes them with `setImmediate`, in order, and flushes what is pending on the process `exit` event, after which it writes immediately. An entry that fails to serialize is written with the error in place of its payload, so it neither crashes the process nor drops the entries after it. It serializes later, so a payload changed after logging shows its new state.
+- Link it from the README and include it in the `LogWriter` docs.
+
+### Next.js hint
+
+- The README shows `instrumentation.ts` for the server writers, `instrumentation-client.ts` for the browser writer, and `serverExternalPackages: ['@tscommon/logger']`. Without the last one, routes and pages bundle their own copy of `Logger` and ignore the writer.
 
 ### Messages and tags recipe
 
-- Add `examples/messages.ts`: a `const enum LogMessage` holds every message, and a `const enum LogTag` holds stable event names, `<Scope><Event> = '<scope>.<event>'`, passed as `{ type: LogTag.OrderPlaced }`.
-- The README links it and says to filter metrics on `labels.type`, keep changing values in the payload, and not export the enums from a published package.
-- It also says that values are inlined only when `isolatedModules` is off; Next.js requires it on, and the code works the same either way.
+- Add `examples/messages.ts`: a `const enum LogMessage` holds every message, and a `const enum LogTag` holds stable event names, `<Scope><Event> = '<scope>.<event>'`, passed as `{ type: LogTag.OrderPlaced }`. The log points are inside a sample function, so importing the file logs nothing.
+- The README links it and says to filter metrics on the `type` label, `labels.type` in Google Cloud, keep changing values in the payload or labels, and not export the enums from a published package.
+- It also says that values are inlined only when `isolatedModules` and `verbatimModuleSyntax` are off; Next.js requires `isolatedModules`, and the code works the same either way.
+
+### Google Cloud output
+
+- The logger is Google Cloud first: `LogWriter.transform()` writes labels to `logging.googleapis.com/labels` rather than `labels`, so Cloud Logging can filter on `labels.type`. This changes the default JSON output.
+- The context moves there too, as `context`, unless a label has that name. It's no longer a top-level field.
+- The stack of an `Error` logged as `{ error }`, the one supported way to pass an error, is also written to a top-level `stack_trace`, for Error Reporting. The error stays in the payload.
+- Remove `examples/gcp.ts`, which the default writer and the Node recipe replace.
 
 ### Timestamp
 
@@ -57,4 +73,5 @@
 
 - Tests: labels forwarded by all nine levels, static and instance; merge order; a recent date, a leap day and a year boundary.
 - Update the usage example, API docs and README.
-- One minor changeset for `@tscommon/logger`, covering labels and the timestamp fix.
+- One major changeset for `@tscommon/logger`, as `context` and `labels` leave the root of the default JSON output.
+- The build rejects an included example that contains `*/`, as it would break the published types.
