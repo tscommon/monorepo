@@ -7,13 +7,17 @@ const writer = vi.hoisted(() => ({
 }));
 
 vi.mock('./LogWriter', () => ({
-  LogWriter: vi.fn(() => writer),
+  LogWriter: vi.fn(function () {
+    return writer;
+  }),
 }));
 
 const timestamp = vi.hoisted(() => ({}));
 
 vi.mock('./LogTimestamp', () => ({
-  LogTimestamp: vi.fn(() => timestamp),
+  LogTimestamp: vi.fn(function () {
+    return timestamp;
+  }),
 }));
 
 Logger.logLevel = LogLevel.DEFAULT;
@@ -57,5 +61,12 @@ describe(Logger.name, () => {
       labels: { a: 'b', c: 'd' },
       payload: undefined,
     });
+  });
+
+  it('skips entries below the log level', () => {
+    const logger = new Logger('test');
+    logger.logLevel = LogLevel.ERROR;
+    logger.info('test');
+    expect(writer.write).not.toHaveBeenCalled();
   });
 });

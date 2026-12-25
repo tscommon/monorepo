@@ -64,4 +64,10 @@ describe('synchronized', () => {
     await expect(p1).rejects.toThrow();
     await expect(p2).resolves.toBe('next');
   });
+
+  test('leaves descriptors without a method untouched', () => {
+    const descriptor: TypedPropertyDescriptor<() => Promise<void>> = { value: undefined };
+    expect(synchronized({}, 'property', descriptor)).toBe(descriptor);
+    expect(descriptor.value).toBeUndefined();
+  });
 });

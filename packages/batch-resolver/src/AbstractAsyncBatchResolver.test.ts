@@ -181,6 +181,51 @@ describe('AbstractAsyncBatchResolver', () => {
     });
   });
 
+  describe('Settled tasks', () => {
+    it('should keep the result of tasks settled before onResolve throws', async () => {
+      const testError = new Error('Late failure');
+      resolver.onResolve.mockImplementation(async (tasks) => {
+        tasks.get('task1')?.resolve('Resolved: task1');
+        throw testError;
+      });
+
+      const promise1 = resolver.resolve('task1');
+      const promise2 = resolver.resolve('task2');
+
+      vi.runAllTimers();
+
+      await expect(promise1).resolves.toBe('Resolved: task1');
+      await expect(promise2).rejects.toThrow(testError);
+    });
+
+    it('should accept onResolve emptying the batch', async () => {
+      resolver.onResolve.mockImplementation(async (tasks) => {
+        tasks.get('task1')?.resolve('Resolved: task1');
+        tasks.clear();
+      });
+
+      const promise1 = resolver.resolve('task1');
+      await vi.runAllTimersAsync();
+
+      await expect(promise1).resolves.toBe('Resolved: task1');
+    });
+
+    it('clear() should do nothing when there are no tasks', () => {
+      resolver.clear();
+      expect(resolver.size).toBe(0);
+    });
+
+    it('clear() should keep the result of settled tasks', async () => {
+      const promise1 = resolver.resolve('task1');
+      await vi.runAllTimersAsync();
+
+      resolver.clear();
+
+      expect(resolver.size).toBe(0);
+      await expect(promise1).resolves.toBe('Resolved: task1');
+    });
+  });
+
   describe('Instance Methods', () => {
     it('clear() should reject all pending tasks and clear the batch', async () => {
       const promise1 = resolver.resolve('task1');

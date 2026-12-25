@@ -6,8 +6,13 @@
   "author": "7078731+igrek8@users.noreply.github.com",
   "description": "A double-ended queue implementation in TypeScript.",
   "keywords": [],
-  "main": "dist/index.js",
-  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "sideEffects": false,
   "files": [
     "dist"
   ],
