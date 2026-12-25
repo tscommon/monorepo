@@ -10,6 +10,11 @@ jobs:
   build:
     name: Build - Test
     runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
+      id-token: write # OIDC auth for Codecov and CodSpeed
+
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -48,15 +53,13 @@ jobs:
       - uses: codecov/codecov-action@v7
         with:
           fail_ci_if_error: true
-        env:
-          CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
+          use_oidc: true
 
       - name: Run benchmarks
         uses: CodSpeedHQ/action@v5
         with:
           run: pnpm bench
           mode: simulation
-          token: ${{ secrets.CODSPEED_TOKEN }}
 
       - name: Generate docs
         run: pnpm typedoc

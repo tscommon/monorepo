@@ -2,7 +2,7 @@ import { describe, test } from 'vitest';
 import { Deque } from './Deque.js';
 
 // A large number of operations to get meaningful benchmark data
-const NUM_OPERATIONS = 100_000;
+const NUM_OPERATIONS = 20_000;
 
 describe('Deque vs. Array Performance', () => {
   // ==========================================================

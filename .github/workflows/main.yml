@@ -21,7 +21,7 @@ jobs:
       issues: write
       pull-requests: write
       pages: write
-      id-token: write
+      id-token: write # OIDC auth for Codecov, CodSpeed, npm and GitHub Pages
 
     environment:
       name: github-pages
@@ -65,15 +65,13 @@ jobs:
       - uses: codecov/codecov-action@v7
         with:
           fail_ci_if_error: true
-        env:
-          CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
+          use_oidc: true
 
       - name: Run benchmarks
         uses: CodSpeedHQ/action@v5
         with:
           run: pnpm bench
           mode: simulation
-          token: ${{ secrets.CODSPEED_TOKEN }}
 
       # Authenticates to npm with trusted publishing (OIDC), so it needs no token
       - name: Release
