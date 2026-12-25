@@ -30,6 +30,7 @@
   "scripts": {
     "build": "rollup -c ../../rollup.config.js",
     "test": "vitest --run",
+    "test:types": "tsc",
     "test:coverage": "vitest --run --coverage"
   }
 }

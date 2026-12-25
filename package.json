@@ -5,7 +5,7 @@
   "license": "MIT",
   "type": "module",
   "private": true,
-  "packageManager": "pnpm@10.17.0",
+  "packageManager": "pnpm@12.30.1",
   "scripts": {
     "format": "prettier . --check",
     "lint": "eslint",
@@ -13,7 +13,7 @@
     "bench": "vitest bench --run",
     "docs": "typedoc",
     "test:coverage": "vitest --run --coverage",
-    "ci:publish": "pnpm publish -r --access public && changeset tag",
+    "ci:publish": "pnpm publish -r --access public && changeset git-tag",
     "ci:version": "pnpm changeset version && pnpm install --no-frozen-lockfile"
   },
   "devDependencies": {

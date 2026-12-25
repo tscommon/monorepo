@@ -10,7 +10,6 @@ concurrency: ${{ github.workflow }}-${{ github.ref }}
 
 env:
   CI: true
-  NPM_CONFIG_PROVENANCE: true
 
 jobs:
   release:
@@ -30,17 +29,17 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
       - name: Install pnpm
-        uses: pnpm/action-setup@v4
+        uses: pnpm/action-setup@v6
         with:
           run_install: false
 
       - name: Setup node
-        uses: actions/setup-node@v5
+        uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
           cache: pnpm
@@ -63,37 +62,35 @@ jobs:
       - name: Test with coverage
         run: pnpm test:coverage
 
-      - uses: codecov/codecov-action@v5
+      - uses: codecov/codecov-action@v7
         with:
           fail_ci_if_error: true
         env:
           CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
 
       - name: Run benchmarks
-        uses: CodSpeedHQ/action@v4
+        uses: CodSpeedHQ/action@v5
         with:
           run: pnpm bench
-          mode: instrumentation
+          mode: simulation
           token: ${{ secrets.CODSPEED_TOKEN }}
 
+      # Authenticates to npm with trusted publishing (OIDC), so it needs no token
       - name: Release
         id: changesets
-        uses: changesets/action@v1
+        uses: changesets/action@v2.2.0
         with:
-          version: pnpm ci:version
-          title: 'chore: update versions'
-          commit: 'chore: update versions'
-          publish: pnpm ci:publish
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
-          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+          version-script: pnpm ci:version
+          pr-title: 'chore: update versions'
+          commit-message: 'chore: update versions'
+          publish-script: pnpm ci:publish
 
       - name: Generate docs
         run: pnpm typedoc
 
       - name: Upload docs
-        uses: actions/upload-pages-artifact@v4
+        uses: actions/upload-pages-artifact@v5
 
       - id: docs
         name: Deploy docs
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5

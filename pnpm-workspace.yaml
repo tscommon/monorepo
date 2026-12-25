@@ -1,2 +1,5 @@
 packages:
   - packages/*
+
+# Refuse to publish without provenance, i.e. from anywhere but CI
+provenance: true
