@@ -187,7 +187,7 @@ git commit -m "fix(logger): print correct dates in LogTimestamp.toString()"
 
 **Files:**
 
-- Create: `packages/logger/examples/browser.ts`
+- Create: `packages/logger/examples/browser.ts`, `packages/logger/examples/messages.ts`
 - Modify: `packages/logger/examples/dev.ts`, `packages/logger/src/LogWriter.ts` (class docs only), `packages/logger/README.md`
 - Test: `packages/logger/examples/browser.test.ts`, `packages/logger/examples/dev.test.ts`
 
@@ -250,6 +250,8 @@ Wrap printed labels in `{}`, skip only `undefined` values, and add nothing when 
 
 - [ ] **Step 5: Document the recipes**
 
+Create `examples/messages.ts` as in the spec: `LogMessage` and `LogTag`, each with `OrderPlaced` and `PaymentFailed`, and one `Logger.info` and one `Logger.error` call that use them. The type check covers it.
+
 In the `LogWriter` class docs, between the development and Google Cloud examples:
 
 ```ts
@@ -269,6 +271,10 @@ Append to the README:
 - [Local development](https://github.com/tscommon/monorepo/blob/main/packages/logger/examples/dev.ts): pretty-prints entries in the terminal. For Node only.
 - [Browser](https://github.com/tscommon/monorepo/blob/main/packages/logger/examples/browser.ts): logs raw objects that you can expand in DevTools. In Next.js, put it in `instrumentation-client.ts`.
 - [Google Cloud](https://github.com/tscommon/monorepo/blob/main/packages/logger/examples/gcp.ts): batches entries for Cloud Logging.
+
+### Messages and tags
+
+See the README for the final text; its content is set by the spec's "Messages and tags recipe".
 ```
 
 - [ ] **Step 6: Verify**

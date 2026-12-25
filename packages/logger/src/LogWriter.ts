@@ -10,6 +10,11 @@ import { LogLevel } from './LogLevel.js';
  * **Logger for Development:**
  * {@includeCode ../examples/dev.ts}
  *
+ * **Logger for the Browser:**
+ *
+ * In Next.js, put it in `instrumentation-client.ts`.
+ * {@includeCode ../examples/browser.ts}
+ *
  * **Google Cloud Logger:**
  * {@includeCode ../examples/gcp.ts}
  */

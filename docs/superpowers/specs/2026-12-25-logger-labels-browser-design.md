@@ -5,6 +5,7 @@
 - Add labels to a single log call without creating a logger or using the payload.
 - Use the same `Logger` in the browser and see expandable objects rather than a JSON string.
 - Show developers how to pretty-print logs in local development.
+- Suggest one place for messages and event names, so logs stay consistent and metrics need no message parsing.
 - Print correct dates from `LogTimestamp.toString()`.
 
 ## Design
@@ -24,6 +25,12 @@
 
 - `DevLogWriter` stays a recipe in `examples/dev.ts`, already included in the `LogWriter` docs; the package doesn't export it.
 - Add a "Recipes" section to the package README that links the development, browser and Google Cloud examples and says when to use each. The development recipe is for Node only, as it uses `node:util`.
+
+### Messages and tags recipe
+
+- Add `examples/messages.ts`: a `const enum LogMessage` holds every message, and a `const enum LogTag` holds stable event names, `<Scope><Event> = '<scope>.<event>'`, passed as `{ type: LogTag.OrderPlaced }`.
+- The README links it and says to filter metrics on `labels.type`, keep changing values in the payload, and not export the enums from a published package.
+- It also says that values are inlined only when `isolatedModules` is off; Next.js requires it on, and the code works the same either way.
 
 ### Timestamp
 

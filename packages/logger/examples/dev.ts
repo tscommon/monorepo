@@ -17,11 +17,12 @@ export class DevLogWriter extends LogWriter {
   }
 
   protected override serialize(entry: LogEntry): string {
-    let parts: string[] = [];
+    const parts: string[] = [];
     parts.push(this._printTimestamp(entry.timestamp));
     parts.push(`[${this._printSeverity(entry.severity)}]`);
     if (entry.context) parts.push(`(${entry.context})`);
-    if (entry.labels) parts.push(this._printLabels(entry.labels));
+    const labels = entry.labels && this._printLabels(entry.labels);
+    if (labels) parts.push(`{${labels}}`);
     parts.push(entry.message);
     if (entry.payload) parts.push(this._printPayload(entry.payload));
     return parts.join(' ');
@@ -33,8 +34,8 @@ export class DevLogWriter extends LogWriter {
 
   protected _printLabels(labels: LogLabels): string {
     return Object.entries(labels)
-      .map(([key, value]) => (value ? `${key}: ${value}` : undefined))
-      .filter(Boolean)
+      .map(([key, value]) => (value === undefined ? undefined : `${key}: ${value}`))
+      .filter((label) => label !== undefined)
       .join(', ');
   }
 
