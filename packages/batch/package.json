@@ -6,8 +6,13 @@
   "author": "7078731+igrek8@users.noreply.github.com",
   "description": "A primitive to represent a batch of items",
   "keywords": [],
-  "main": "dist/index.js",
-  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "sideEffects": false,
   "files": [
     "dist"
   ],
@@ -25,6 +30,7 @@
   "scripts": {
     "build": "rollup -c ../../rollup.config.js",
     "test": "vitest --run",
+    "test:types": "tsc",
     "test:coverage": "vitest --run --coverage"
   }
 }

@@ -7,7 +7,7 @@
 '@tscommon/lru-cache': major
 '@tscommon/mutex': major
 '@tscommon/synchronized': major
-'@tscommon/deferred': minor
+'@tscommon/deferred': major
 ---
 
 Release stable versions

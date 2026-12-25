@@ -187,10 +187,9 @@ export class LRUCache<K, V> {
    * Removes the least recently used item from the cache.
    */
   private _evictLRU(): void {
-    const lruNode = this._tail._prev;
-    if (lruNode && lruNode !== this._head) {
-      this._removeNode(lruNode);
-      this._cache.delete(lruNode._key);
-    }
+    // Called only when the size exceeds the positive capacity, so the list has at least one item.
+    const lruNode = this._tail._prev!;
+    this._removeNode(lruNode);
+    this._cache.delete(lruNode._key);
   }
 }

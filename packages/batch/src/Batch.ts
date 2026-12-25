@@ -42,7 +42,7 @@ export class Batch<T> implements Iterable<BatchItem<T>> {
       }
     }
     if (items.length > 0) {
-      yield new Batch(items, index++);
+      yield new Batch(items, index);
     }
   }
 
@@ -70,7 +70,7 @@ export class Batch<T> implements Iterable<BatchItem<T>> {
       }
     }
     if (items.length > 0) {
-      yield new Batch(items, index++);
+      yield new Batch(items, index);
     }
   }
 

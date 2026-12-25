@@ -1,9 +1,7 @@
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { LogLevel } from './LogLevel.js';
 import { LogTimestamp } from './LogTimestamp.js';
 import { LogWriter } from './LogWriter.js';
-
-vi.setSystemTime(0);
 
 const writer = new LogWriter(3);
 
@@ -91,6 +89,14 @@ const tests: Test[] = [
 
 describe(LogWriter.name, () => {
   describe('write', () => {
+    beforeEach(() => {
+      vi.setSystemTime(0);
+    });
+
+    afterEach(() => {
+      vi.useRealTimers();
+    });
+
     it('writes log entry', () => {
       const consoleLog = vi.spyOn(console, 'log').mockImplementation(() => {});
       const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {});

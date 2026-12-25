@@ -11,6 +11,7 @@ export default defineConfig({
         '**/_site/**',
         '**/coverage/**',
         '**/build/**',
+        '**/dist/**',
         '**/examples/**',
         '**/index.ts',
         '**/*.bench.ts',

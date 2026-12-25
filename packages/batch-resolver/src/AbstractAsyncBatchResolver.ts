@@ -132,7 +132,7 @@ export abstract class AbstractAsyncBatchResolver<Input, Result, Key = Input> {
       } catch (error) {
         batchToProcess.forEach((task) => {
           if (task.state === DeferredState.Pending) {
-            task.reject(error as Error);
+            task.reject(error);
           }
         });
         return;

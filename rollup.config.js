@@ -48,6 +48,8 @@ export default {
   external: [/^@tscommon\/.*/],
   plugins: [
     typescript({
+      rootDir: 'src',
+      filterRoot: process.cwd(),
       outDir: 'dist',
       sourceMap: true,
       declaration: true,

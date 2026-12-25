@@ -46,4 +46,13 @@ describe('Deferred', () => {
     controller.abort();
     await expect(deferred).rejects.toThrowError('aborted');
   });
+
+  it('ignores calls after it is resolved', async () => {
+    const deferred = new Deferred<number>();
+    deferred.resolve(1);
+    deferred.resolve(2);
+    deferred.reject(new Error('error'));
+    await expect(deferred).resolves.toBe(1);
+    expect(deferred.state).toBe(DeferredState.Fulfilled);
+  });
 });

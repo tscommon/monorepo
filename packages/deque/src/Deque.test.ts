@@ -199,6 +199,16 @@ describe('Deque', () => {
       expect(deque.last).toBe(16);
     });
 
+    it('should shrink the buffer when it becomes empty', () => {
+      const deque = new Deque<number>(64, true);
+      deque.push(1);
+      expect(deque.pop()).toBe(1);
+      // @ts-expect-error - Accessing private property for testing
+      expect(deque._capacity).toBe(32);
+      deque.push(2);
+      expect(Array.from(deque)).toEqual([2]);
+    });
+
     it('should NOT shrink if the autoShrink flag is false', () => {
       // 1. Arrange: Create a deque with autoShrink disabled and grow it to 32
       const deque = new Deque<number>(16, false); // autoShrink is false
