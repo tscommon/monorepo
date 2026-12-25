@@ -53,20 +53,9 @@ export class LogTimestamp {
    * ```
    */
   public toString(): string {
-    const yearSinceEpoch = Math.trunc(this.seconds / 31536000) + 1970;
-    const monthSinceEpoch = Math.trunc((this.seconds % 31536000) / 2628000) + 1;
-    const daySinceEpoch = Math.trunc((this.seconds % 2628000) / 86400) + 1;
-    const hourSinceEpoch = Math.trunc((this.seconds % 86400) / 3600);
-    const minuteSinceEpoch = Math.trunc((this.seconds % 3600) / 60);
-    const secondSinceEpoch = this.seconds % 60;
-    const year = yearSinceEpoch.toString().padStart(4, '0');
-    const month = monthSinceEpoch.toString().padStart(2, '0');
-    const day = daySinceEpoch.toString().padStart(2, '0');
-    const hour = hourSinceEpoch.toString().padStart(2, '0');
-    const minute = minuteSinceEpoch.toString().padStart(2, '0');
-    const second = secondSinceEpoch.toString().padStart(2, '0');
+    const dateTime = new Date(this.seconds * 1000).toISOString().slice(0, 19);
     const nanos = this.nanos.toString().padStart(9, '0');
-    return `${year}-${month}-${day}T${hour}:${minute}:${second}.${nanos}Z`;
+    return `${dateTime}.${nanos}Z`;
   }
 
   /**
