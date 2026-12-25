@@ -2,9 +2,10 @@ import { describe, test } from 'vitest';
 import { Deque } from './Deque.js';
 
 // A large number of operations to get meaningful benchmark data
-const NUM_OPERATIONS = 20_000;
+const NUM_OPERATIONS = 10_000;
 
-describe('Deque vs. Array Performance', () => {
+// CodSpeed's CPU simulation in CI is far slower than a native run
+describe('Deque vs. Array Performance', { timeout: 300_000 }, () => {
   // ==========================================================
   // Suite 1: Adding elements to the back
   // ==========================================================
