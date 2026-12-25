@@ -10,4 +10,4 @@
 '@tscommon/deferred': major
 ---
 
-Release stable versions
+Release stable versions. Packages are now ESM-only: load them with `import`, as `require()` is not supported.
